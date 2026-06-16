@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>🌙 سماء سما</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --space:#0a0a1a;--space2:#12122a;--deep:#1a0a3e;
+  --gold:#f0c860;--amber:#e8a040;--white:#fff
+}
+body{
+  font-family:'Cairo',sans-serif;background:linear-gradient(180deg,var(--deep) 0%,var(--space) 50%,var(--space2) 100%);
+  min-height:100vh;min-height:100dvh;overflow-x:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:2rem 1.5rem;color:var(--white);
+  -webkit-font-smoothing:antialiased
+}
+#sc{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+.sky-title{
+  font-size:clamp(1.5rem,4vw,2.2rem);font-weight:700;color:var(--white);
+  margin-bottom:0.3rem;position:relative;z-index:2;text-align:center
+}
+.sky-title span{color:var(--gold)}
+.sky-sub{
+  font-family:'Tajawal',sans-serif;font-size:0.85rem;
+  color:rgba(240,200,96,0.4);margin-bottom:3rem;letter-spacing:0.05em;position:relative;z-index:2;
+  text-align:center;line-height:1.6
+}
+
+.clouds-container{
+  position:relative;width:100%;max-width:500px;
+  display:flex;flex-direction:column;align-items:center;gap:1.8rem;
+  z-index:2
+}
+
+.cloud-btn{
+  position:relative;display:block;text-decoration:none;cursor:pointer;
+  width:280px;max-width:85vw;animation:clFloat 4s ease-in-out infinite;
+  transition:transform 0.3s ease;outline:none;overflow:hidden;
+  border-radius:50px 50px 60px 60px/60px 60px 50px 50px
+}
+.cloud-btn:active{transform:scale(0.95)}
+.cloud-btn:nth-child(1){animation-delay:0s}
+.cloud-btn:nth-child(2){animation-delay:0.6s}
+.cloud-btn:nth-child(3){animation-delay:1.2s}
+.cloud-btn:nth-child(4){animation-delay:1.8s}
+.cloud-btn:nth-child(5){animation-delay:2.4s}
+
+@keyframes clFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+.cloud-btn video{
+  width:100%;height:auto;display:block;object-fit:cover;
+  clip-path:url(#cpCloud);
+  filter:drop-shadow(0 4px 20px rgba(240,200,96,0.08));
+  transition:filter 0.3s ease
+}
+.cloud-btn:hover video{filter:drop-shadow(0 4px 35px rgba(240,200,96,0.25))}
+
+.cloud-overlay{
+  position:absolute;inset:0;pointer-events:none;
+  width:100%;height:100%;
+  filter:drop-shadow(0 4px 20px rgba(240,200,96,0.08))
+}
+.cloud-overlay path{fill:rgba(0,0,0,0.25)}
+
+.cloud-text{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;pointer-events:none;z-index:2
+}
+.cloud-text .icon{font-size:1.5rem;margin-bottom:0.2rem;display:block}
+.cloud-text .label{font-family:'Tajawal',sans-serif;font-size:0.85rem;font-weight:700;color:var(--space);display:block;text-shadow:none}
+
+@media(max-width:430px){
+  .cloud-btn{width:240px}
+}
+@media(width:414px){
+  .cloud-btn{width:250px}
+}
+*{-webkit-tap-highlight-color:transparent}
+</style>
+</head>
+<body>
+
+<canvas id="sc"></canvas>
+
+<svg style="position:absolute;width:0;height:0" aria-hidden="true">
+  <defs>
+    <clipPath id="cpCloud" clipPathUnits="objectBoundingBox">
+      <path d="M0.25 0.85 Q0.143 0.85 0.125 0.7 Q0.089 0.75 0.071 0.6 Q0.036 0.65 0.054 0.45 Q0.018 0.4 0.054 0.25 Q0.089 0.1 0.179 0.15 Q0.196 0.05 0.268 0.1 Q0.304 0 0.375 0.04 Q0.429 -0.05 0.5 0 Q0.571 -0.05 0.643 0.04 Q0.714 -0.05 0.768 0.05 Q0.821 0 0.857 0.1 Q0.929 0.05 0.946 0.2 Q0.982 0.15 0.993 0.35 Q1 0.5 0.964 0.6 Q0.982 0.7 0.946 0.8 Q0.911 0.88 0.857 0.85 Q0.821 0.9 0.768 0.85 Z"/>
+    </clipPath>
+  </defs>
+</svg>
+
+<h2 class="sky-title">🌙 سماء <span>سما</span></h2>
+<p class="sky-sub">بحبك اوي وببوسك وببوس كوكو ابننا</p>
+
+<div class="clouds-container">
+
+  <a class="cloud-btn" href="story.html">
+    <video muted autoplay loop playsinline preload="auto" poster="">
+      <source src="https://files.catbox.moe/x6a3u3.mp4" type="video/mp4">
+    </video>
+    <svg class="cloud-overlay" viewBox="0 0 280 100" xmlns="http://www.w3.org/2000/svg">
+      <path d="M70 85 Q40 85 35 70 Q25 75 20 60 Q10 65 15 45 Q5 40 15 25 Q25 10 50 15 Q55 5 75 10 Q85 0 105 5 Q120 -5 140 0 Q160 -5 180 5 Q200 -5 215 5 Q230 0 240 10 Q260 5 265 20 Q275 15 278 35 Q280 50 270 60 Q275 70 265 80 Q255 88 240 85 Q230 90 215 85 Z"/>
+      <path d="M70 85 Q40 85 35 70 Q25 75 20 60 Q10 65 15 45 Q5 40 15 25 Q25 10 50 15 Q55 5 75 10 Q85 0 105 5 Q120 -5 140 0 Q160 -5 180 5 Q200 -5 215 5 Q230 0 240 10 Q260 5 265 20 Q275 15 278 35 Q280 50 270 60 Q275 70 265 80 Q255 88 240 85 Q230 90 215 85 Z" fill="none" stroke="rgba(240,200,96,0.15)" stroke-width="1.5"/>
+    </svg>
+    <span class="cloud-text"><span class="icon">💞</span><span class="label">من البداية</span></span>
+  </a>
+
+  <a class="cloud-btn" href="photo.html">
+    <video muted autoplay loop playsinline preload="auto" poster="">
+      <source src="https://files.catbox.moe/yc9ftf.mp4" type="video/mp4">
+    </video>
+    <svg class="cloud-overlay" viewBox="0 0 280 100" xmlns="http://www.w3.org/2000/svg">
+      <path d="M70 85 Q40 85 35 70 Q25 75 20 60 Q10 65 15 45 Q5 40 15 25 Q25 10 50 15 Q55 5 75 10 Q85 0 105 5 Q120 -5 140 0 Q160 -5 180 5 Q200 -5 215 5 Q230 0 240 10 Q260 5 265 20 Q275 15 278 35 Q280 50 270 60 Q275 70 265 80 Q255 88 240 85 Q230 90 215 85 Z"/>
+      <path d="M70 85 Q40 85 35 70 Q25 75 20 60 Q10 65 15 45 Q5 40 15 25 Q25 10 50 15 Q55 5 75 10 Q85 0 105 5 Q120 -5 140 0 Q160 -5 180 5 Q200 -5 215 5 Q230 0 240 10 Q260 5 265 20 Q275 15 278 35 Q280 50 270 60 Q275 70 265 80 Q255 88 240 85 Q230 90 215 85 Z" fill="none" stroke="rgba(240,200,96,0.15)" stroke-width="1.5"/>
+    </svg>
+    <span class="cloud-text"><span class="icon">📸</span><span class="label">صورتنا</span></span>
+  </a>
+
+  <a class="cloud-btn" href="message.html">
+    <video muted autoplay loop playsinline preload="auto" poster="">
+      <source src="https://files.catbox.moe/lk6hte.mp4" type="video/mp4">
+    </video>
+    <svg class="cloud-overlay" viewBox="0 0 280 100" xmlns="http://www.w3.org/2000/svg">
+      <path d="M70 85 Q40 85 35 70 Q25 75 20 60 Q10 65 15 45 Q5 40 15 25 Q25 10 50 15 Q55 5 75 10 Q85 0 105 5 Q120 -5 140 0 Q160 -5 180 5 Q200 -5 215 5 Q230 0 240 10 Q260 5 265 20 Q275 15 278 35 Q280 50 270 60 Q275 70 265 80 Q255 88 240 85 Q230 90 215 85 Z"/>
+      <path d="M70 85 Q40 85 35 70 Q25 75 20 60 Q10 65 15 45 Q5 40 15 25 Q25 10 50 15 Q55 5 75 10 Q85 0 105 5 Q120 -5 140 0 Q160 -5 180 5 Q200 -5 215 5 Q230 0 240 10 Q260 5 265 20 Q275 15 278 35 Q280 50 270 60 Q275 70 265 80 Q255 88 240 85 Q230 90 215 85 Z" fill="none" stroke="rgba(240,200,96,0.15)" stroke-width="1.5"/>
+    </svg>
+    <span class="cloud-text"><span class="icon">💌</span><span class="label">رسالة من قلبي</span></span>
+  </a>
+
+  <a class="cloud-btn" href="wishes.html">
+    <video muted autoplay loop playsinline preload="auto" poster="">
+      <source src="https://files.catbox.moe/yp4m39.mp4" type="video/mp4">
+    </video>
+    <svg class="cloud-overlay" viewBox="0 0 280 100" xmlns="http://www.w3.org/2000/svg">
+      <path d="M70 85 Q40 85 35 70 Q25 75 20 60 Q10 65 15 45 Q5 40 15 25 Q25 10 50 15 Q55 5 75 10 Q85 0 105 5 Q120 -5 140 0 Q160 -5 180 5 Q200 -5 215 5 Q230 0 240 10 Q260 5 265 20 Q275 15 278 35 Q280 50 270 60 Q275 70 265 80 Q255 88 240 85 Q230 90 215 85 Z"/>
+      <path d="M70 85 Q40 85 35 70 Q25 75 20 60 Q10 65 15 45 Q5 40 15 25 Q25 10 50 15 Q55 5 75 10 Q85 0 105 5 Q120 -5 140 0 Q160 -5 180 5 Q200 -5 215 5 Q230 0 240 10 Q260 5 265 20 Q275 15 278 35 Q280 50 270 60 Q275 70 265 80 Q255 88 240 85 Q230 90 215 85 Z" fill="none" stroke="rgba(240,200,96,0.15)" stroke-width="1.5"/>
+    </svg>
+    <span class="cloud-text"><span class="icon">🎯</span><span class="label">أمنياتي ليكي</span></span>
+  </a>
+
+  <a class="cloud-btn" href="songs.html">
+    <video muted autoplay loop playsinline preload="auto" poster="">
+      <source src="https://files.catbox.moe/ntv9rs.mp4" type="video/mp4">
+    </video>
+    <svg class="cloud-overlay" viewBox="0 0 280 100" xmlns="http://www.w3.org/2000/svg">
+      <path d="M70 85 Q40 85 35 70 Q25 75 20 60 Q10 65 15 45 Q5 40 15 25 Q25 10 50 15 Q55 5 75 10 Q85 0 105 5 Q120 -5 140 0 Q160 -5 180 5 Q200 -5 215 5 Q230 0 240 10 Q260 5 265 20 Q275 15 278 35 Q280 50 270 60 Q275 70 265 80 Q255 88 240 85 Q230 90 215 85 Z"/>
+      <path d="M70 85 Q40 85 35 70 Q25 75 20 60 Q10 65 15 45 Q5 40 15 25 Q25 10 50 15 Q55 5 75 10 Q85 0 105 5 Q120 -5 140 0 Q160 -5 180 5 Q200 -5 215 5 Q230 0 240 10 Q260 5 265 20 Q275 15 278 35 Q280 50 270 60 Q275 70 265 80 Q255 88 240 85 Q230 90 215 85 Z" fill="none" stroke="rgba(240,200,96,0.15)" stroke-width="1.5"/>
+    </svg>
+    <span class="cloud-text"><span class="icon">🎵</span><span class="label">أغانينا</span></span>
+  </a>
+
+</div>
+
+<audio id="sg" loop preload="auto">
+  <source src="https://files.catbox.moe/lpa81z.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const c=document.getElementById('sc'),ctx=c.getContext('2d');let st=[];
+function rs(){c.width=window.innerWidth;c.height=window.innerHeight;const cnt=Math.floor((c.width*c.height)/3000);st=[];for(let i=0;i<cnt;i++)st.push({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*1.8+0.3,a:Math.random(),s:Math.random()*0.012+0.003,d:Math.random()>.5?1:-1})}
+function ds(){ctx.clearRect(0,0,c.width,c.height);st.forEach(s=>{s.a+=s.s*s.d;if(s.a>=1||s.a<=0.05)s.d*=-1;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fillStyle=`rgba(240,200,96,${s.a*0.6})`;ctx.fill()});requestAnimationFrame(ds)}
+rs();ds();window.addEventListener('resize',rs);
+const sg=document.getElementById('sg');if(sg){sg.volume=0.7;const play=()=>{sg.play().catch(()=>{})};play();document.addEventListener('touchstart',()=>{if(sg.paused)sg.play().catch(()=>{})},{once:true})}
+</script>
+</body>
+</html>

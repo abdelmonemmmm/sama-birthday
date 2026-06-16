@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>💌 رسالة من قلبي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--space:#0a0a1a;--deep:#1a0a3e;--gold:#f0c860;--white:#fff}
+body{
+  font-family:'Cairo',sans-serif;background:linear-gradient(180deg,var(--deep),var(--space));
+  min-height:100vh;min-height:100dvh;color:var(--white);padding:2rem 1.5rem;
+  display:flex;flex-direction:column;align-items:center;
+  -webkit-font-smoothing:antialiased
+}
+#sc{position:fixed;inset:0;z-index:0;pointer-events:none}
+.back{position:fixed;top:20px;right:20px;z-index:10;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,0.06);border:1px solid rgba(240,200,96,0.15);display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:1.3rem;color:var(--gold);backdrop-filter:blur(8px);transition:all 0.3s ease}
+.back:active{transform:scale(0.9);background:rgba(240,200,96,0.1)}
+.content{position:relative;z-index:2;text-align:center;max-width:500px;width:100%;margin-top:3rem}
+h2{font-size:clamp(1.5rem,4vw,2rem);font-weight:700;margin-bottom:0.5rem}
+h2 span{color:var(--gold)}
+.divider{width:60px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0.8rem auto 1.5rem}
+.letter{
+  padding:1.8rem 1.5rem;border-radius:24px;
+  background:rgba(240,200,96,0.04);border:1px solid rgba(240,200,96,0.1);
+  text-align:right;margin-top:0.5rem;position:relative;overflow:hidden
+}
+.letter::before{
+  content:'💌';position:absolute;top:-5px;left:-5px;font-size:4rem;opacity:0.06;pointer-events:none
+}
+.letter p{
+  font-family:'Tajawal',sans-serif;font-size:clamp(0.95rem,2.5vw,1.1rem);
+  line-height:2;color:rgba(255,255,255,0.85);white-space:pre-line
+}
+.letter .highlight{color:var(--gold);font-weight:700}
+.letter .end{text-align:center;margin-top:1.5rem;font-size:clamp(1.1rem,3vw,1.3rem)}
+.heart-btn{
+  display:inline-flex;align-items:center;gap:6px;margin:1.2rem auto 0;
+  padding:0.6rem 1.5rem;border-radius:50px;
+  background:rgba(240,200,96,0.06);border:1px solid rgba(240,200,96,0.12);
+  cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;
+  transition:all 0.2s;font-size:1.2rem;color:var(--gold)
+}
+.heart-btn:active{transform:scale(0.9);background:rgba(240,200,96,0.12)}
+</style>
+</head>
+<body>
+<canvas id="sc"></canvas>
+<a class="back" href="clouds.html">☁️</a>
+<div class="content">
+  <h2>💌 رسالة من <span>قلبي</span></h2>
+  <div class="divider"></div>
+  <div class="letter">
+    <p><span class="highlight">23/6/2026</span>
+
+تاني عيد ميلاد وانا معايا <span class="highlight">اجمل واطهر واحلي وارق بنت</span> خلقها ربنا 🤍
+
+السنه دي حبيت اعمل حاجه مميزه تفضل مفكراكي بيا طول العمر وتكون زي ارشيف لينا نحط فيه كل حاجه احنا بنحبها وبنمر بيها. عشان اي وقت واي ثانيه بتمر معاكي المفرضو ادفعلك فلوس عليها والله. يست البنات عشان انتي مش حد عادي، انتي <span class="highlight">الملكة</span> بصوتك 🫶
+
+تاني سنه وتاني عيد ميلاد يمر علينا وانتي لسا منوره حياتي ومزيناهالي بضحكتك وعيونك الي مجاش ولا هيجي زيها. نور عيوني تمت ال 21 سنه وهي معايا 🥹
+
+<span class="highlight">انا بحبك اوي والله يسمسم</span> 🤍 وبتمنى من ربنا انك تكوني من نصيبي وبيتي النهارده قبل بكرا. وان شاء الله قريب هيحصل والعلاقه بنت المتضايقه دي هتطور عشان لقد هرمنا والله 😂
+
+ان شاء الله وبإذنه تحققي فالسنه دي كل الي نفسك فيه وكل الي داير فبالك يارب ينن عيوني. للاسف مش هينفع اطول فالمسج اكتر من كدا عشان الموقع خلاص مساحتو جابت جاز مني، بس انتي عارفه الي بينا عمرو ولا هيبقي كلام 🤍
+
+<span class="end">Happy birth day my little baby ❤️❤️❤️</span></p>
+  </div>
+  <div class="heart-btn" onclick="burstHearts(event);playMsg()">🤍</div>
+  <audio id="msgAudio" preload="auto">
+    <source src="https://files.catbox.moe/k1jbcs.ogg" type="audio/ogg">
+  </audio>
+</div>
+<script>
+const c=document.getElementById('sc'),ctx=c.getContext('2d');let st=[];
+function rs(){c.width=window.innerWidth;c.height=window.innerHeight;const cnt=Math.floor((c.width*c.height)/3000);st=[];for(let i=0;i<cnt;i++)st.push({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*1.8+0.3,a:Math.random(),s:Math.random()*0.012+0.003,d:Math.random()>.5?1:-1})}
+function ds(){ctx.clearRect(0,0,c.width,c.height);st.forEach(s=>{s.a+=s.s*s.d;if(s.a>=1||s.a<=0.05)s.d*=-1;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fillStyle=`rgba(240,200,96,${s.a*0.6})`;ctx.fill()});requestAnimationFrame(ds)}
+rs();ds();window.addEventListener('resize',rs);
+function playMsg(){
+  const a=document.getElementById('msgAudio');
+  if(a.paused){a.play().catch(()=>{})}else{a.pause();a.currentTime=0}
+}
+function burstHearts(e){
+  const r=e.currentTarget.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  for(let i=0;i<40;i++){
+    const h=document.createElement('div');
+    h.textContent='🤍';
+    h.style.cssText=`position:fixed;left:${cx+Math.random()*20-10}px;top:${cy+Math.random()*10-5}px;font-size:${Math.random()*20+14}px;pointer-events:none;z-index:999;--tx:${(Math.random()-.5)*350}px;--ty:${(Math.random()-.5)*350}px;animation:hb ${Math.random()*0.5+0.3}s ease-out forwards;`;
+    document.body.appendChild(h);setTimeout(()=>h.remove(),1200)
+  }
+}
+const hS=document.createElement('style');
+hS.textContent='@keyframes hb{0%{transform:translate(0,0) scale(0);opacity:1}100%{transform:translate(var(--tx),var(--ty)) scale(1.3);opacity:0}}';
+document.head.appendChild(hS);
+</script>
+</body>
+</html>

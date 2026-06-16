@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>💞 من البداية</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--space:#0a0a1a;--deep:#1a0a3e;--gold:#f0c860;--amber:#e8a040;--white:#fff}
+body{
+  font-family:'Cairo',sans-serif;background:linear-gradient(180deg,var(--deep),var(--space));
+  min-height:100vh;min-height:100dvh;color:var(--white);padding:2rem 1.5rem;
+  display:flex;flex-direction:column;align-items:center;
+  -webkit-font-smoothing:antialiased
+}
+#sc{position:fixed;inset:0;z-index:0;pointer-events:none}
+.back{
+  position:fixed;top:20px;right:20px;z-index:10;
+  width:44px;height:44px;border-radius:50%;
+  background:rgba(255,255,255,0.06);border:1px solid rgba(240,200,96,0.15);
+  display:flex;align-items:center;justify-content:center;
+  text-decoration:none;font-size:1.3rem;color:var(--gold);
+  backdrop-filter:blur(8px);transition:all 0.3s ease
+}
+.back:active{transform:scale(0.9);background:rgba(240,200,96,0.1)}
+.content{position:relative;z-index:2;text-align:center;max-width:500px;width:100%;margin-top:3rem}
+h2{font-size:clamp(1.5rem,4vw,2rem);font-weight:700;margin-bottom:0.5rem}
+h2 span{color:var(--gold)}
+.divider{width:60px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0.8rem auto 1.5rem}
+.img-wrap{
+  position:relative;width:100%;border-radius:24px;overflow:hidden;
+  box-shadow:0 0 40px rgba(240,200,96,0.08);margin-top:0.8rem
+}
+.img-wrap img{width:100%;height:auto;display:block}
+.img-wrap .overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(0deg,rgba(10,10,26,0.7) 0%,rgba(10,10,26,0.1) 50%);
+  display:flex;align-items:flex-end;justify-content:center;
+  padding:2rem 1.5rem
+}
+.img-wrap .overlay p{
+  font-family:'Cairo',sans-serif;font-size:clamp(1.2rem,3.5vw,1.7rem);
+  font-weight:700;color:var(--gold);text-align:center;
+  text-shadow:0 2px 20px rgba(0,0,0,0.5);
+  line-height:1.6
+}
+.msg-box{
+  margin-top:2rem;padding:1.5rem;border-radius:20px;
+  background:rgba(240,200,96,0.06);border:1px solid rgba(240,200,96,0.15);
+  text-align:center;font-family:'Cairo',sans-serif;
+  cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;
+  transition:transform 0.2s ease
+}
+.msg-box:active{transform:scale(0.97)}
+.msg-box p{
+  font-size:clamp(1.1rem,3vw,1.4rem);font-weight:700;color:var(--gold);
+  line-height:1.8;word-break:break-word
+}
+.msg-box .big{
+  font-size:clamp(1.3rem,3.5vw,1.7rem);margin-top:0.5rem;word-break:break-word
+}
+.hint{
+  margin-top:2rem;padding:1rem;
+  font-family:'Tajawal',sans-serif;font-size:clamp(0.85rem,2.5vw,1rem);
+  color:rgba(255,255,255,0.4);text-align:center;line-height:1.6
+}
+</style>
+</head>
+<body>
+<canvas id="sc"></canvas>
+<a class="back" href="clouds.html">☁️</a>
+<div class="content">
+  <h2>💞 من <span>البداية</span></h2>
+  <div class="divider"></div>
+  <div class="img-wrap">
+    <img src="https://files.catbox.moe/6jzgda.png" alt="من البداية" loading="lazy">
+    <div class="overlay">
+      <p>اول يوم عرفتك فيه<br>وانا لازقلك 🤍</p>
+    </div>
+  </div>
+  <div class="img-wrap" style="margin-top:1.2rem">
+    <img src="https://files.catbox.moe/sa7egz.jpeg" alt="يحكاكةةة" loading="lazy">
+    <div class="overlay">
+      <p>يحكاكةةة 🫶</p>
+    </div>
+  </div>
+  <div class="img-wrap" style="margin-top:1.2rem">
+    <img src="https://files.catbox.moe/fq7z82.jpg" alt="متأكدة" loading="lazy">
+    <div class="overlay">
+      <p>متأكدة ؟ 🤍</p>
+    </div>
+  </div>
+  <div class="img-wrap" style="margin-top:1.2rem">
+    <img src="https://files.catbox.moe/yp1roz.jpg" alt="ملكه العفوية" loading="lazy">
+    <div class="overlay">
+      <p>ملكه العفوية<br>الاسكرين دي بتضحكني بقالها سنتين 😂🤍</p>
+    </div>
+  </div>
+  <div class="img-wrap" style="margin-top:1.2rem">
+    <img src="https://files.catbox.moe/70pih0.png" alt="دبوس" loading="lazy">
+    <div class="overlay" style="align-items:center;justify-content:center">
+      <p style="font-size:clamp(2.5rem,8vw,4rem)">📌</p>
+    </div>
+  </div>
+  <div class="img-wrap" style="margin-top:1.2rem">
+    <video muted autoplay loop playsinline style="width:100%;height:auto;display:block" src="https://files.catbox.moe/tq2eja.mp4"></video>
+    <div class="overlay">
+      <p>حبيبتي وهي مرجعاني عيل صغنن تاني 🤍</p>
+    </div>
+  </div>
+  <div class="img-wrap" style="margin-top:1.2rem">
+    <video muted autoplay loop playsinline style="width:100%;height:auto;display:block" src="https://files.catbox.moe/brocdc.mp4"></video>
+  </div>
+  <p style="font-family:'Cairo',sans-serif;font-size:clamp(1.3rem,4vw,1.8rem);font-weight:900;color:var(--gold);margin-top:0.8rem;text-align:center">بحبككككككككك 🤍</p>
+  <div class="img-wrap" style="margin-top:1.2rem">
+    <img src="https://files.catbox.moe/79can6.jpeg" alt="اقول كول" loading="lazy">
+    <div class="overlay">
+      <p>اقول كول بصالحك فيه<br>بعد ما خلاص كل الي بينا انتهي 😂🤍</p>
+    </div>
+  </div>
+  <div class="img-wrap" style="margin-top:1.2rem">
+    <img src="https://files.catbox.moe/jvhp4z.jpeg" alt="ام بندق" loading="lazy">
+    <div class="overlay">
+      <p>ام بندق وهي حاطه صوره ابنها 🫶</p>
+    </div>
+  </div>
+  <div class="img-wrap" style="margin-top:1.2rem">
+    <img src="https://files.catbox.moe/2fqj8o.jpeg" alt="الاسكرين دي" loading="lazy">
+    <div class="overlay">
+      <p>الاسكرين دي ملهاش علاقه بس بتضحكك فقولت احطها 😂</p>
+    </div>
+  </div>
+  <div class="img-wrap" style="margin-top:1.2rem">
+    <img src="https://files.catbox.moe/or0dcl.jpg" alt="بريزة" loading="lazy">
+    <div class="overlay">
+      <p>بريزة 🫶</p>
+    </div>
+  </div>
+  <div class="img-wrap" style="margin-top:1.2rem">
+    <img src="https://files.catbox.moe/hgy488.jpeg" alt="فاكره اليوم دا" loading="lazy">
+    <div class="overlay">
+      <p>فاكره اليوم دا هموووت 🥹🤍</p>
+    </div>
+  </div>
+  <div class="img-wrap" style="margin-top:1.2rem">
+    <img src="https://files.catbox.moe/219r6z.jpeg" alt="تمام" loading="lazy">
+    <div class="overlay">
+      <p>تمام 🫶</p>
+    </div>
+  </div>
+  <div class="msg-box" onclick="burstHearts(event)">
+    <p>خلاويص كدا يحته مني</p>
+    <p class="big">بحبكككككككككككككككككككككككككككككك 🤍</p>
+  </div>
+  <p class="hint">☁️ دوسي علي السحابه الي فوق علي اليمين عشان تشوفي بقيت الحاجات</p>
+</div>
+<script>
+const c=document.getElementById('sc'),ctx=c.getContext('2d');let st=[];
+function rs(){c.width=window.innerWidth;c.height=window.innerHeight;const cnt=Math.floor((c.width*c.height)/3000);st=[];for(let i=0;i<cnt;i++)st.push({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*1.8+0.3,a:Math.random(),s:Math.random()*0.012+0.003,d:Math.random()>.5?1:-1})}
+function ds(){ctx.clearRect(0,0,c.width,c.height);st.forEach(s=>{s.a+=s.s*s.d;if(s.a>=1||s.a<=0.05)s.d*=-1;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fillStyle=`rgba(240,200,96,${s.a*0.6})`;ctx.fill()});requestAnimationFrame(ds)}
+rs();ds();window.addEventListener('resize',rs);
+function burstHearts(e){
+  const r=e.currentTarget.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  for(let i=0;i<60;i++){
+    const h=document.createElement('div');
+    h.textContent='🤍';
+    h.style.cssText=`position:fixed;left:${cx}px;top:${cy}px;font-size:${Math.random()*16+12}px;pointer-events:none;z-index:999;--tx:${(Math.random()-.5)*400}px;--ty:${(Math.random()-.5)*400}px;animation:hb ${Math.random()*0.6+0.4}s ease-out forwards;`;
+    document.body.appendChild(h);setTimeout(()=>h.remove(),1500)
+  }
+}
+const hS=document.createElement('style');
+hS.textContent='@keyframes hb{0%{transform:translate(0,0) scale(0);opacity:1}100%{transform:translate(var(--tx),var(--ty)) scale(1.5);opacity:0}}';
+document.head.appendChild(hS);
+</script>
+</body>
+</html>
